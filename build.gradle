@@ -4,6 +4,13 @@ plugins {
     id 'net.neoforged.gradle.userdev' version '7.1.27'
 }
 
+repositories {
+    maven {
+        name = "Xander Maven"
+        url = "https://maven.isxander.dev/releases"
+    }
+}
+
 version = mod_version
 group = mod_group_id
 
@@ -37,6 +44,8 @@ configurations {
 
 dependencies {
     implementation "net.neoforged:neoforge:${neo_version}"
+
+    implementation "dev.isxander:yet-another-config-lib:3.8.1+1.21.1-neoforge"
 }
 
 tasks.withType(JavaCompile).configureEach {
